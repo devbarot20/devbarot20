@@ -60,7 +60,7 @@ def stats():
     days=[];total=prs=stars=0;langs={};streak=longest=0;year_total=0;level={}
     live="GITHUB_TOKEN" in os.environ
     if live:
-        u=gql(f'{{user(login:"{USER}"){{pullRequests{{totalCount}} contributionsCollection{{contributionYears}} repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){{nodes{{stargazerCount languages(first:10){{edges{{size node{{name}}}}}}}}}}}}}}}}')
+        u=gql(f'{{user(login:"{USER}"){{pullRequests{{totalCount}} contributionsCollection{{contributionYears}} repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){{nodes{{stargazerCount languages(first:10){{edges{{size node{{name}}}}}}}}}}}}}}')
         prs=u["pullRequests"]["totalCount"]
         for n in u["repositories"]["nodes"]:
             stars+=n["stargazerCount"]
